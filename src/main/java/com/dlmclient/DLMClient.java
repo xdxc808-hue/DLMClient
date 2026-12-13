@@ -1,10 +1,11 @@
+
 package com.dlmclient;
 
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.minecraft.client.option.KeyBinding;
-import net.minecraft.particle.ParticleStatus;
+import net.minecraft.client.option.ParticlesMode;
 import net.minecraft.client.util.InputUtil;
 import net.minecraft.text.Text;
 import org.lwjgl.glfw.GLFW;
@@ -12,7 +13,7 @@ import org.lwjgl.glfw.GLFW;
 public class DLMClient implements ClientModInitializer {
     private static KeyBinding toggleKey;
     private static boolean reducedParticles = false;
-    private static ParticleStatus previousParticles;
+    private static ParticlesMode previousParticles;
 
     @Override
     public void onInitializeClient() {
@@ -29,17 +30,19 @@ public class DLMClient implements ClientModInitializer {
 
                 if (!reducedParticles) {
                     previousParticles = client.options.getParticles().getValue();
-                    client.options.getParticles().setValue(ParticleStatus.MINIMAL);
+                    client.options.getParticles().setValue(ParticlesMode.MINIMAL);
                     reducedParticles = true;
-                    client.player.sendMessage(Text.literal("§aDLMClient: Reduced particles ON"), true);
+                    client.player.sendMessage(
+                            Text.literal("§aDLMClient: Reduced particles ON"), true);
                 } else {
                     if (previousParticles != null) {
                         client.options.getParticles().setValue(previousParticles);
                     }
                     reducedParticles = false;
-                    client.player.sendMessage(Text.literal("§eDLMClient: Reduced particles OFF"), true);
+                    client.player.sendMessage(
+                            Text.literal("§eDLMClient: Reduced particles OFF"), true);
                 }
             }
         });
     }
-}
+    }
